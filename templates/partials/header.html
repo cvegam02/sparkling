@@ -1,0 +1,18 @@
+<header class="site-header">
+  <div class="site-header-row">
+    <a class="brand" href="{{homeUrl}}">
+      <img class="brand-mark" src="{{assetBase}}/assets/img/logo-mark-128.webp" alt="" width="56" height="56">
+      <span class="brand-name">Rosa's Sparkling <small>Clean &amp; Management</small></span>
+    </a>
+    <div class="mobile-header-actions">
+{{mobileLangSwitchHtml}}
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{openMenuLabel}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+    <nav class="primary-nav" aria-label="{{primaryNavLabel}}">
+{{siteNavHtml}}
+    </nav>
+  </div>
+  <span class="scroll-progress" aria-hidden="true"></span>
+</header>

@@ -1,5 +1,9 @@
 {
   "nav": {
+    "home": "Inicio",
+    "primary": "Principal",
+    "breadcrumb": "Ruta de navegación",
+    "openMenu": "Abrir menú",
     "services": "Servicios",
     "fullServices": "Servicios Completos",
     "individualServices": "Servicios Individuales",
@@ -18,6 +22,7 @@
     "heading": "Lo que dicen nuestros clientes",
     "placeholderBody": "Estamos configurando nuestro perfil de Google Business para que pronto puedas leer reseñas reales de clientes aquí.",
     "linkLabel": "Ver nuestras reseñas en Google",
+    "writeReviewLabel": "Deja tu reseña",
     "exampleLabel": "Reseñas de ejemplo — pronto reseñas reales",
     "sample": [
       {
@@ -60,8 +65,15 @@
   "relatedHeading": "También te puede interesar",
   "evidence": {
     "expandLabel": "Ver imagen más grande",
-    "closeLabel": "Cerrar"
+    "closeLabel": "Cerrar",
+    "beforeLabel": "Antes",
+    "afterLabel": "Después"
   },
+  "motion": {
+    "pause": "Pausar movimiento",
+    "play": "Reanudar movimiento"
+  },
+  "logoAlt": "Logo de Rosa's Sparkling Clean & Management: una casa con cuatro puertas de colores",
   "shareImageAlt": "Logo de Rosa's Sparkling Clean & Management sobre una sala limpia y luminosa",
   "notFound": {
     "title": "Página no encontrada | Rosa's Sparkling",

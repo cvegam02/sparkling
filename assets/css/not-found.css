@@ -1,0 +1,117 @@
+/*
+  404 page styles. Loaded after main.css by templates/404.html.
+*/
+
+.not-found {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: min(900px, 100svh);
+  padding: calc(var(--header-h) + 48px) var(--gutter) 80px;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* Soft glows in the four door colors. */
+.not-found::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(226, 63, 142, 0.28), transparent 36%),
+    radial-gradient(circle at 84% 18%, rgba(37, 137, 199, 0.26), transparent 34%),
+    radial-gradient(circle at 80% 86%, rgba(239, 169, 28, 0.2), transparent 34%),
+    radial-gradient(circle at 14% 84%, rgba(74, 153, 80, 0.22), transparent 34%);
+}
+
+.not-found-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+}
+
+/* The sparks around the logo settle down after a few rounds here. */
+.not-found .spark {
+  animation-iteration-count: 4;
+}
+
+.not-found-message {
+  margin-top: 32px;
+}
+
+.not-found-message h1,
+.not-found-message h2 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.not-found-message p {
+  max-width: 560px;
+  margin: 18px auto 0;
+  color: var(--on-dark);
+  text-wrap: pretty;
+}
+
+.not-found-message .btn {
+  margin-top: 28px;
+}
+
+.not-found-message--alt {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  opacity: 0.85;
+}
+
+.not-found-message--alt h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease-out;
+}
+
+.not-found-links a:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.accent-dot {
+  display: block;
+  width: 16px;
+  height: 4px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .not-found { padding-bottom: 56px; }
+  .not-found-links a { flex: 1 1 100%; justify-content: center; }
+}

@@ -1,0 +1,268 @@
+/*
+  Interior page styles (services, situations, areas). Loaded after main.css
+  by templates/page.html.
+*/
+
+/* Video hero: copy sits low over the clip. */
+.hero--video {
+  min-height: 760px;
+}
+
+.hero--video .hero-inner {
+  align-items: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .hero--video { min-height: 640px; }
+  .hero--video .hero-inner { justify-content: flex-end; }
+}
+
+/* Evidence: before/after photo or clip --------------------------------- */
+
+.evidence {
+  position: relative;
+  margin: 48px 0 0;
+}
+
+.evidence-trigger,
+.evidence-video {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.evidence-trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.evidence-video {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--ink);
+}
+
+.evidence-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+.evidence-trigger:hover .evidence-photo {
+  transform: scale(1.02);
+}
+
+.evidence-tag {
+  position: absolute;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.evidence-tag--before {
+  top: 20px;
+  left: 20px;
+  background: rgba(20, 25, 47, 0.78);
+  color: #ffffff;
+}
+
+.evidence-tag--after {
+  right: 20px;
+  bottom: 20px;
+  background: var(--pink-button);
+  color: #ffffff;
+}
+
+.evidence-zoom-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.evidence-caption {
+  margin-top: 16px;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .evidence { margin-top: 32px; }
+  .evidence-tag { font-size: 12px; padding: 4px 10px; }
+  .evidence-tag--before { top: 12px; left: 12px; }
+  .evidence-tag--after { right: 12px; bottom: 12px; }
+  .evidence-zoom-icon { top: 12px; right: 12px; }
+}
+
+/* Lightbox -------------------------------------------------------------- */
+
+.lightbox {
+  width: min(1200px, 94vw);
+  max-width: none;
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: rgba(20, 25, 47, 0.86);
+}
+
+.lightbox-photo {
+  width: 100%;
+  max-height: 92vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* CTA band: pink block with a sample receipt -------------------------- */
+
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--sec);
+  background: var(--pink-deep);
+  color: #ffffff;
+}
+
+/* One twinkle each, so nothing here keeps moving with no pause control. */
+.cta-band .spark {
+  --c: rgba(255, 255, 255, 0.5);
+  animation-iteration-count: 1;
+}
+
+.spark--band-1 { --s: 40px; --sd: 2.2s; top: 14%; left: 4%; }
+.spark--band-2 { --s: 22px; --sd: 3.1s; bottom: 18%; left: 44%; }
+.spark--band-3 { --s: 30px; --sd: 4s; top: 10%; right: 6%; }
+
+.cta-band-inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px 80px;
+  padding-block: calc(var(--sec) - 24px);
+}
+
+.cta-band-copy {
+  flex: 1 1 420px;
+  max-width: 640px;
+}
+
+.cta-band-inner--solo .cta-band-copy {
+  max-width: 760px;
+}
+
+.cta-band-copy p {
+  margin-top: 16px;
+  color: #fde3ef;
+  font-size: 19px;
+}
+
+.cta-band .cta-row {
+  margin-top: 32px;
+}
+
+.mini-receipt {
+  flex: 0 1 360px;
+  position: relative;
+  overflow: hidden;
+  padding: 28px 28px 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 30px 60px -24px rgba(20, 25, 47, 0.55);
+  rotate: -3deg;
+}
+
+.receipt-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--stripe);
+}
+
+.mini-receipt h3 {
+  font-size: 24px;
+}
+
+.mini-receipt-lines {
+  margin: 16px 0 0;
+}
+
+.mini-receipt-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 15px;
+}
+
+.mini-receipt-lines dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.mini-receipt-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.mini-receipt-total span:last-child {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--pink-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .cta-band .cta-row .btn { flex: 1 1 100%; }
+  .mini-receipt { flex-basis: 100%; rotate: none; }
+}

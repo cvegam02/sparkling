@@ -1,0 +1,584 @@
+/*
+  Quote calculator styles. Loaded after main.css by templates/calculator.html.
+  The summary body is rendered by assets/js/quote-calculator.js.
+*/
+
+.hero--calc .hero-inner {
+  padding-bottom: 56px;
+}
+
+.kicker-bars {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+.kicker-bars span {
+  display: block;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.kicker-bars span:nth-child(1) { background: var(--pink); }
+.kicker-bars span:nth-child(2) { background: var(--blue); }
+.kicker-bars span:nth-child(3) { background: var(--gold); }
+.kicker-bars span:nth-child(4) { background: var(--green); }
+
+/* Layout ---------------------------------------------------------------- */
+
+.calculator-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+  align-items: start;
+  gap: 56px;
+  padding-top: 64px;
+}
+
+.calculator-wrap > noscript {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 899px) {
+  .calculator-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 40px;
+  }
+}
+
+.calculator-form {
+  display: grid;
+  gap: 48px;
+}
+
+.qc-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.qc-group legend {
+  margin-bottom: 20px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+/* Cleaning type cards --------------------------------------------------- */
+
+.qc-type-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.qc-type {
+  position: relative;
+  display: block;
+  padding: 20px 22px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.qc-type:hover {
+  border-color: var(--line-strong);
+}
+
+.qc-type:active {
+  transform: scale(0.99);
+}
+
+.qc-type input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qc-type:has(:checked) {
+  border-color: var(--pink);
+  background: #fff5fa;
+}
+
+.qc-type:has(:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.qc-type-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qc-type-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qc-type-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.qc-type-dot {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color 150ms ease-out, border-width 150ms ease-out;
+}
+
+.qc-type:has(:checked) .qc-type-dot {
+  border: 6px solid var(--pink);
+}
+
+.qc-type-desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.qc-type-price {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+/* Rows: steppers and switches ------------------------------------------ */
+
+.qc-rows {
+  display: grid;
+}
+
+.qc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.qc-rows .qc-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.qc-row-label {
+  font-weight: 600;
+}
+
+.qc-row-label small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.qc-toggle {
+  cursor: pointer;
+}
+
+.qc-stepper {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--mist);
+}
+
+.qc-stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--ink);
+  font: 600 22px/1 var(--font-body);
+  box-shadow: 0 1px 2px rgba(20, 25, 47, 0.12);
+  cursor: pointer;
+  transition: transform 150ms ease-out, opacity 150ms ease-out;
+}
+
+.qc-stepper button:active {
+  transform: scale(0.94);
+}
+
+.qc-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.qc-stepper input {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 18px var(--font-body);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.qc-stepper input::-webkit-outer-spin-button,
+.qc-stepper input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.qc-switch {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 36px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--line-strong);
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.qc-switch::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(20, 25, 47, 0.25);
+  transition: transform 200ms var(--ease-out);
+}
+
+.qc-switch:checked {
+  background: var(--green-deep);
+}
+
+.qc-switch:checked::after {
+  transform: translateX(24px);
+}
+
+/* Area chips ------------------------------------------------------------- */
+
+.qc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qc-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.qc-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.qc-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.qc-chip:hover span {
+  border-color: var(--line-strong);
+}
+
+.qc-chip input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.qc-chip input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.qc-other-services {
+  color: var(--ink-3);
+}
+
+.qc-other-services a,
+.qc-noscript a {
+  color: var(--pink-deep);
+  font-weight: 600;
+}
+
+.qc-noscript {
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: #fff5fa;
+}
+
+/* Summary: the dark receipt -------------------------------------------- */
+
+.qc-summary {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  overflow: hidden;
+  padding: 36px 32px 32px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.qc-summary .receipt-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--stripe);
+}
+
+.qc-summary h2 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.qc-summary-body {
+  margin-top: 20px;
+}
+
+.qc-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.qc-meta-row {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.qc-meta-row dt {
+  font-size: 13px;
+  color: var(--on-dark-2);
+}
+
+.qc-meta-row dd {
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.qc-lines {
+  margin: 20px 0 0;
+}
+
+.qc-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+  font-size: 15px;
+}
+
+.qc-line dt {
+  color: var(--on-dark);
+}
+
+.qc-line dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.qc-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 20px;
+}
+
+.qc-total-label {
+  font-weight: 600;
+}
+
+.qc-total-amount {
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 1;
+  color: var(--pink-light);
+  font-variant-numeric: tabular-nums;
+  animation: pop 320ms var(--ease-out);
+}
+
+@keyframes pop {
+  from { transform: scale(0.96); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+
+.qc-fallback-heading {
+  margin-top: 20px;
+  font-size: 24px;
+}
+
+.qc-note {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--on-dark-2);
+}
+
+.qc-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.qc-actions .qc-whatsapp {
+  width: 100%;
+}
+
+.qc-actions .qc-print {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  box-shadow: none;
+}
+
+.qc-actions .qc-print:hover {
+  background: none;
+  color: var(--pink-light);
+}
+
+@media (max-width: 640px) {
+  .qc-summary { padding: 32px 22px 24px; }
+  .qc-total-amount { font-size: 48px; }
+  .qc-group legend { font-size: 26px; }
+}
+
+/* Mobile total bar ------------------------------------------------------ */
+
+.qc-mobile-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 24px var(--gutter) 0;
+  padding: 10px 10px 10px 20px;
+  border-radius: 999px;
+  background: rgba(20, 25, 47, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #ffffff;
+  box-shadow: 0 16px 40px -16px rgba(20, 25, 47, 0.6);
+}
+
+.qc-mobile-bar[hidden] {
+  display: none;
+}
+
+.qc-mobile-bar-total {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.qc-mobile-bar-total small {
+  font-size: 12px;
+  color: var(--on-dark-2);
+}
+
+.qc-mobile-bar-total strong {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .qc-mobile-bar { display: none; }
+}
+
+/* Print: just the receipt, in ink on paper ----------------------------- */
+
+@media print {
+  body > :not(main),
+  main > :not(.calculator-section),
+  .calculator-form,
+  .qc-mobile-bar,
+  .qc-actions,
+  .site-header {
+    display: none !important;
+  }
+
+  .calculator-wrap {
+    display: block;
+    padding: 0;
+  }
+
+  .qc-summary {
+    position: static;
+    padding: 0;
+    background: none;
+    color: #000000;
+  }
+
+  .qc-summary .receipt-stripe {
+    display: none;
+  }
+
+  .qc-meta-row {
+    background: none;
+    border: 1px solid #cccccc;
+  }
+
+  .qc-meta-row dt,
+  .qc-line dt,
+  .qc-note {
+    color: #333333;
+  }
+
+  .qc-line {
+    border-bottom-color: #cccccc;
+  }
+
+  .qc-total-amount {
+    color: #000000;
+    animation: none;
+  }
+}

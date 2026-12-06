@@ -8,14 +8,14 @@
   "heroImageAlt": "Rosa's Sparkling Clean & Management logo over a bright, freshly cleaned living room — residential cleaning, painting, repairs and gardening",
   "heroVideo": "hero.mp4",
   "heroVideoAlt": "Video of Rosa's team cleaning, painting and preparing a Florida home — residential cleaning, painting, repairs and gardening",
-  "heroVideoLoop": false,
-  "heroEndReveal": "hero-end-logo",
   "heroBody": "Cleaning, painting, repairs and gardening &mdash; hire us for the complete package or a single service, and get the same reliable team either way. No juggling contractors, no guessing who to call next.",
   "ctaPrimaryLabel": "Get a free estimate",
   "whatsappLabel": "Message us on WhatsApp",
   "whatsappMessage": "Hi, I'd like a quote",
 
   "relatedPages": ["vacant-home", "inherited-property", "snowbird-home-care"],
+
+  "pathsHeading": "Wherever the property is headed, we get it there",
 
   "paths": [
     {
@@ -77,7 +77,15 @@
     "afterLabel": "Sold after Rosa's prep",
     "afterPrice": "$140,000",
     "afterDelta": "+100%",
-    "note": "*Illustrative example based on a past listing. Every property and market is different &mdash; ask us for an honest read on yours."
+    "note": "*Illustrative example based on a past listing. Every property and market is different &mdash; ask us for an honest read on yours.",
+    "image": "evidence-presale.webp",
+    "alt": "Before and after comparison of a living room with a stone fireplace: worn leather sofa, dated rug and scuffed walls on the left, restaged with a light sofa, armchairs, plants and fresh accessories on the right"
+  },
+
+  "closing": {
+    "heading": "Tell us what the property needs",
+    "image": "service-landscaping.webp",
+    "video": "vid-gardening.mp4"
   },
 
   "services": {

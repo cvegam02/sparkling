@@ -1,14 +1,14 @@
 (function () {
   'use strict';
 
-  // Interior hero background videos autoplay (HTML attribute) so they work
-  // without JS. For anyone who has asked for less motion, stop them on
-  // their first frame instead.
+  // Hero background videos autoplay (HTML attribute) so they work without
+  // JS. For anyone who has asked for less motion, stop them on their first
+  // frame instead.
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceMotion) return;
 
-  document.querySelectorAll('.interior-hero-bg video').forEach(function (video) {
+  document.querySelectorAll('.hero-video, .evidence-video').forEach(function (video) {
     video.removeAttribute('autoplay');
     video.pause();
 
@@ -24,10 +24,9 @@
 (function () {
   'use strict';
 
-  // Non-looping hero videos (heroVideoLoop: false in content) can name an
-  // element to reveal once playback finishes — e.g. Home's logo fading in
-  // after the hero video plays through once. See renderHeroBackground in
-  // scripts/build.js for the data-reveal-on-end attribute this reads.
+  // A non-looping hero video can name an element to reveal once playback
+  // finishes. See renderHeroBackground in scripts/render-page.js for the
+  // data-reveal-on-end attribute this reads.
   document.querySelectorAll('video[data-reveal-on-end]').forEach(function (video) {
     var target = document.getElementById(video.getAttribute('data-reveal-on-end'));
     if (!target) return;
@@ -129,6 +128,94 @@
   });
 })();
 
+// Shared by the video helpers below: play() returns a promise that rejects
+// when the browser blocks playback; that just means the poster stays up.
+function playQuietly(video) {
+  var result = video.play();
+  if (result && typeof result.catch === 'function') {
+    result.catch(function () { /* autoplay blocked: poster stays visible */ });
+  }
+}
+
+(function () {
+  'use strict';
+
+  // Pause/play button for each [data-motion-scope] (WCAG 2.2.2): freezes
+  // every CSS animation inside it and its looping background videos.
+  document.querySelectorAll('[data-motion-toggle]').forEach(function (button) {
+    var scope = button.closest('[data-motion-scope]');
+    var label = button.querySelector('span');
+    if (!scope) return;
+
+    button.addEventListener('click', function () {
+      var paused = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(paused));
+      scope.classList.toggle('is-paused', paused);
+      if (label) {
+        label.textContent = button.getAttribute(paused ? 'data-label-play' : 'data-label-pause');
+      }
+      scope.querySelectorAll('.hero-video, .closing-video').forEach(function (video) {
+        if (paused) video.pause();
+        else playQuietly(video);
+      });
+    });
+  });
+})();
+
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  var hasObserver = 'IntersectionObserver' in window;
+
+  // Service cards: the clip plays while a pointer or keyboard focus is on
+  // the card. Touch screens have no hover, so there it plays while the card
+  // is on screen instead.
+  document.querySelectorAll('[data-hover-video]').forEach(function (card) {
+    var video = card.querySelector('.media-card-video');
+    if (!video) return;
+
+    function start() {
+      card.classList.add('is-playing');
+      playQuietly(video);
+    }
+
+    function stop() {
+      card.classList.remove('is-playing');
+      video.pause();
+    }
+
+    if (canHover) {
+      card.addEventListener('pointerenter', start);
+      card.addEventListener('pointerleave', stop);
+      card.addEventListener('focusin', start);
+      card.addEventListener('focusout', stop);
+      return;
+    }
+
+    if (!hasObserver) return;
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) start();
+      else stop();
+    }, { threshold: 0.6 }).observe(card);
+  });
+
+  // Ambient clips further down the page only play while on screen, and
+  // stay put once someone has paused them with the motion toggle.
+  if (!hasObserver) return;
+  document.querySelectorAll('video[data-autoplay-visible]').forEach(function (video) {
+    new IntersectionObserver(function (entries) {
+      var userPaused = video.closest('.is-paused');
+      if (entries[0].isIntersecting && !userPaused) playQuietly(video);
+      else video.pause();
+    }, { threshold: 0.25 }).observe(video);
+  });
+})();
+
 (function () {
   'use strict';
 
@@ -146,9 +233,7 @@
 
   if (!('IntersectionObserver' in window)) return;
 
-  var targets = document.querySelectorAll(
-    '.vacant-band, .results-card, .service-card, .how li, .path-presale, .path-movein'
-  );
+  var targets = document.querySelectorAll('.lift, .wipe');
   if (!targets.length) return;
 
   var observer = new IntersectionObserver(function (entries) {
@@ -163,4 +248,40 @@
     target.classList.add('reveal-pending');
     observer.observe(target);
   });
+})();
+
+(function () {
+  'use strict';
+
+  // Third-party reviews widget (see googleReviews in site.config.js). The
+  // build strips its <script> from the page and records the URL on the
+  // section; load it only once the section is about to scroll into view so it
+  // never competes with the hero for bandwidth.
+  var section = document.querySelector('.reviews-section[data-widget-script]');
+  if (!section) return;
+
+  var src = section.getAttribute('data-widget-script');
+  var loaded = false;
+
+  function loadWidget() {
+    if (loaded) return;
+    loaded = true;
+    var script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.charset = 'UTF-8';
+    document.body.appendChild(script);
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    loadWidget();
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+    observer.disconnect();
+    loadWidget();
+  }, { rootMargin: '400px 0px' });
+  observer.observe(section);
 })();

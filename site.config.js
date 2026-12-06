@@ -21,19 +21,25 @@ module.exports = {
     areasServed: ['Ocala', 'Tampa', 'Spring Hill']
   },
 
-  // Reviews section (home page + area pages): shows a clean placeholder
-  // until a Google Business Profile exists. To activate it once you have
-  // one:
-  //   1. Set `profileUrl` to your Google Business Profile listing URL —
-  //      the placeholder becomes a "See our reviews on Google" link.
-  //      It's also added to the LocalBusiness schema as `sameAs`, which
-  //      helps Google link the site to the profile.
-  //   2. Optionally also set `widgetEmbedHtml` to the exact embed snippet
-  //      Google (or your review-widget provider) gives you — when set, it
-  //      replaces the placeholder text entirely with the real widget.
+  // Reviews section (home page + area pages). Priority:
+  //   1. `widgetEmbedHtml` set -> real reviews via the Featurable widget
+  //      (reads the Google Business Profile live in the visitor's browser,
+  //      so new reviews show up with no rebuild). Its <script> tag is pulled
+  //      out of the snippet and loaded lazily when the section nears the
+  //      viewport (see assets/js/main.js).
+  //   2. else `profileUrl` set -> a "See our reviews on Google" link.
+  //   3. else -> clearly labelled example reviews.
+  // Also:
+  //   - `profileUrl` is added to the LocalBusiness schema as `sameAs`.
+  //   - `writeReviewUrl` (the "Ask for reviews" link from Google Business
+  //     Profile, https://g.page/r/XXXX/review) adds a "Leave a review"
+  //     button that opens Google's review form. Hidden while null.
   googleReviews: {
-    profileUrl: null,
-    widgetEmbedHtml: null
+    profileUrl: 'https://share.google/8lri5uy3QF1NSDAGu',
+    writeReviewUrl: 'https://g.page/r/CVqI19DQSnVSEBM/review',
+    widgetEmbedHtml:
+      '<div id="featurable-9b23a8b6-3b8b-4081-a1c4-4ee588c049e5" data-featurable-async></div>' +
+      '<script src="https://featurable.com/assets/bundle.js" defer charset="UTF-8"></script>'
   },
 
   // Each route is rendered once per locale, at the same `slug` for every

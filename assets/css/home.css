@@ -1,0 +1,349 @@
+/*
+  Home page styles. Loaded after main.css by templates/home.html.
+*/
+
+/* Hero ------------------------------------------------------------------ */
+
+.hero--home {
+  min-height: clamp(720px, 100svh, 940px);
+}
+
+.hero--home .motion-toggle {
+  bottom: 96px;
+}
+
+/* Ticker: the four services scroll past under the hero, one door color each. */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 25, 47, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tick 34s linear infinite;
+}
+
+@keyframes tick {
+  to { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ticker-star {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .hero--home .motion-toggle {
+    bottom: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .ticker { padding: 12px 0; }
+  .ticker-item { gap: 20px; padding-right: 20px; font-size: 22px; }
+  .ticker-star { width: 14px; height: 14px; }
+}
+
+/* Paths: who the work is for ------------------------------------------ */
+
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.path {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 28px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(20, 25, 47, 0.06), 0 12px 32px -18px rgba(20, 25, 47, 0.28);
+}
+
+.path .accent-bar {
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.path h3 {
+  font-size: 27px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.path-highlight {
+  margin-top: 10px;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.path > p:not(.path-highlight) {
+  margin-top: 10px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.path .checklist {
+  margin-top: 18px;
+}
+
+.path .text-link {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* Vacant home: the monthly bill ---------------------------------------- */
+
+.section-ink .btn-light {
+  margin-top: 32px;
+}
+
+.cost-heading {
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--pink-light);
+}
+
+.cost-list > div {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr;
+  gap: 8px 32px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cost-list dt {
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.cost-list dd {
+  color: var(--on-dark-2);
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .cost-list > div { grid-template-columns: 1fr; padding: 20px 0; }
+  .cost-list dt { font-size: 22px; }
+}
+
+/* Results: before and after price ------------------------------------- */
+
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px 72px;
+}
+
+.results-media {
+  flex: 3 1 560px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.results-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.results-copy {
+  flex: 2 1 340px;
+  min-width: 0;
+}
+
+.results-before {
+  margin-top: 32px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--ink-3);
+}
+
+.results-before span {
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.results-after {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 12vw, 76px);
+  line-height: 1;
+  color: var(--pink-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The sale price counts up from the list price as the block scrolls in.
+   Browsers without @property or scroll timelines show the final figure. */
+@property --n {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.count {
+  --n: var(--to);
+  counter-reset: n var(--n);
+}
+
+.count::after {
+  content: '$' counter(n) ',000';
+}
+
+@keyframes count {
+  from { --n: var(--from); }
+  to { --n: var(--to); }
+}
+
+@supports (animation-timeline: view()) {
+  .count {
+    animation: count linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 55%;
+  }
+}
+
+.results-after-label {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.results-delta {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e7f3e8;
+  color: var(--green-deep);
+  font-size: 15px;
+}
+
+.results-note {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* Steps ---------------------------------------------------------------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px 40px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 4px solid var(--accent);
+  font-size: 20px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--accent-deep);
+}
+
+/* Closing: full-bleed garden clip with the last call to action -------- */
+
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--sec);
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.closing-media,
+.closing-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closing-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(20, 25, 47, 0.88) 0%, rgba(20, 25, 47, 0.55) 60%, rgba(20, 25, 47, 0.3) 100%);
+}
+
+.closing-inner {
+  padding-block: var(--sec);
+}
+
+.closing-title {
+  max-width: 820px;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.closing .cta-row {
+  margin-top: 36px;
+}
+
+/* Stays in the corner at every width; the bottom padding leaves it room. */
+.closing .motion-toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 20px;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .closing .cta-row .btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
+  .count {
+    --n: var(--to);
+  }
+}

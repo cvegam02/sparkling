@@ -8,14 +8,14 @@
   "heroImageAlt": "Logo de Rosa's Sparkling Clean & Management sobre una sala luminosa y recién limpia — limpieza residencial, pintura, reparaciones y jardinería",
   "heroVideo": "hero.mp4",
   "heroVideoAlt": "Video del equipo de Rosa's limpiando, pintando y preparando una casa en Florida — limpieza residencial, pintura, reparaciones y jardinería",
-  "heroVideoLoop": false,
-  "heroEndReveal": "hero-end-logo",
   "heroBody": "Limpieza, pintura, reparaciones y jardinería &mdash; contrátanos para el paquete completo o para un solo servicio, y ten siempre el mismo equipo de confianza. Sin coordinar varios contratistas, sin adivinar a quién llamar después.",
   "ctaPrimaryLabel": "Solicita un estimado gratis",
   "whatsappLabel": "Escríbenos por WhatsApp",
   "whatsappMessage": "Hola, me gustaría una cotización",
 
   "relatedPages": ["vacant-home", "inherited-property", "snowbird-home-care"],
+
+  "pathsHeading": "Sea cual sea el plan para la propiedad, la dejamos lista",
 
   "paths": [
     {
@@ -77,7 +77,15 @@
     "afterLabel": "Vendida tras la preparación de Rosa's",
     "afterPrice": "$140,000",
     "afterDelta": "+100%",
-    "note": "*Ejemplo ilustrativo basado en un listado anterior. Cada propiedad y mercado es diferente &mdash; pregúntanos por una lectura honesta de la tuya."
+    "note": "*Ejemplo ilustrativo basado en un listado anterior. Cada propiedad y mercado es diferente &mdash; pregúntanos por una lectura honesta de la tuya.",
+    "image": "evidence-presale.webp",
+    "alt": "Comparación de antes y después de una sala con chimenea de piedra: sofá de piel gastado, tapete viejo y paredes marcadas a la izquierda, rediseñada con sofá claro, sillones, plantas y accesorios nuevos a la derecha"
+  },
+
+  "closing": {
+    "heading": "Cuéntanos qué necesita la propiedad",
+    "image": "service-landscaping.webp",
+    "video": "vid-gardening.mp4"
   },
 
   "services": {
